@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Airflow with the official constraints file
+        run: |
+          pip install "apache-airflow==3.1.8" apache-airflow-providers-postgres apache-airflow-providers-amazon \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.1.8/constraints-3.12.txt"
+          pip install pytest ruff
+          pip install -e . --no-deps
+      - run: ruff check .
+      - run: pytest -v
