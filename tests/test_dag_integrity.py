@@ -13,13 +13,13 @@ DAGS = Path(__file__).resolve().parents[1] / "dags"
 def test_dag_imports_without_errors():
     bag = DagBag(dag_folder=str(DAGS), include_examples=False)
     assert not bag.import_errors, bag.import_errors
-    dag = bag.get_dag("music_warehouse")
+    dag = bag.dags.get("music_warehouse")
     assert dag is not None
 
 
 def test_dag_topology():
     bag = DagBag(dag_folder=str(DAGS), include_examples=False)
-    dag = bag.get_dag("music_warehouse")
+    dag = bag.dags.get("music_warehouse")
     ids = set(dag.task_ids)
     assert {"create_tables", "staging.stage_events", "staging.stage_songs", "load_songplays",
             "dimensions.load_users", "load_time", "data_quality"} <= ids
