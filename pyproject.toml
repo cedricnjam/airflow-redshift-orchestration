@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airflow-redshift-orchestration"
+version = "1.0.0"
+description = "Apache Airflow pipeline that stages S3 data into Amazon Redshift and builds a star schema"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Cedric Njamen", email = "cedric.njamen.pro@gmail.com" }]
+dependencies = ["apache-airflow>=3.1,<3.2", "apache-airflow-providers-postgres", "apache-airflow-providers-amazon"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "dags"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests", "dags"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
