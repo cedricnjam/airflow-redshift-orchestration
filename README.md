@@ -73,7 +73,7 @@ pytest
 ruff check .
 ```
 
-Eleven unit tests cover identifier validation, `COPY` statement generation (IAM role only), quality helpers and idempotency guards in the SQL. They run without Airflow. `tests/test_dag_integrity.py` imports the DAG with Airflow's `DagBag` and checks its topology. It runs in CI, where Airflow is installed from the official constraints file, and is skipped locally if Airflow is absent. The pipeline has not been run against a real Redshift cluster and the DAG was not executed in a live Airflow instance while preparing this version.
+Unit tests cover identifier validation, `COPY` statement generation (IAM role only), quality helpers and idempotency guards in the SQL. They run without Airflow. `tests/test_dag_integrity.py` imports the DAG with Airflow's `DagBag` and checks its topology. It runs in CI, where Airflow is installed from the official constraints file, and is skipped locally if Airflow is absent. The pipeline has not been run against a real Redshift cluster and the DAG was not executed in a live Airflow instance while preparing this version.
 
 ## Changes from the Original Project
 
